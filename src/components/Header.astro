@@ -1,10 +1,9 @@
 ---
-import { ARCHIVE } from "../lib/site";
 interface Props { current?: string }
 const { current } = Astro.props;
 const nav = [
   // Same items and order as abbydavid.com
-  { id: "projects", label: "Projects", href: ARCHIVE },
+  { id: "projects", label: "Projects", href: "https://abbydavid.com/projects/" },
   { id: "home", label: "Workshop", href: "/" },
   { id: "pets", label: "Pets", href: "https://abbydavid.com/pets/" },
 ];
