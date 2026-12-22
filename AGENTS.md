@@ -8,5 +8,6 @@ Context for AI agents working on blog.abbydavid.com (the Abby + David workshop).
 - No custom navigation metaphors, visualizations or decorative generated content. These were removed in Nov 2026; see `docs/ROLLBACK.md` (last version: commit `cc13dcb`).
 - Design matches abbydavid.com: same tokens and fonts (Newsreader, Atkinson Hyperlegible Next, IBM Plex Mono), fine rules, "No. NN" catalogue lines, "Fig. N" captions, no shadows. The theme key `abbydavid-theme` and the `.abbydavid.com` cookie are shared with the main site.
 - Projects live in `src/content/projects/`; vocabulary (categories, kinds, statuses) in `src/lib/site.ts`. Catalogue numbers must match abbydavid.com.
+- The full project list is https://abbydavid.com/projects/ and only there; `/projects/` here redirects to it (`public/_redirects`). Don't add a second list. The header has the same items and order as abbydavid.com.
 - Add a new section (and its nav item) only after its first real entry exists. Follow the plan in `docs/ROLLBACK.md`.
 - Check before pushing: `npm run build` with no warnings, and pages at 375px and 1440px in light and dark.

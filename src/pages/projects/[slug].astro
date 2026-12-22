@@ -5,7 +5,7 @@ import ProjectGrid from "../../components/ProjectGrid.astro";
 import Status from "../../components/Status.astro";
 import * as mdx from "../../components/mdx";
 import { getProjects, no, monthYear, fullDate, iso } from "../../lib/content";
-import { categoryLabel } from "../../lib/site";
+import { ARCHIVE, categoryLabel } from "../../lib/site";
 
 export async function getStaticPaths() {
   return (await getProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
@@ -34,10 +34,10 @@ const jsonld = {
   ...(d.links[0] && { sameAs: d.links[0].href }),
 };
 ---
-<Base title={d.title} description={d.summary} image={d.image?.src} imageAlt={d.image?.alt} type="article" jsonld={jsonld} published={d.started} modified={d.updated} current="projects">
+<Base title={d.title} description={d.summary} image={d.image?.src} imageAlt={d.image?.alt} type="article" jsonld={jsonld} published={d.started} modified={d.updated} current="home">
   <article class="wrap project">
     <header class="page-head">
-      <p class="crumbs mono"><a href="/projects/">← All projects</a></p>
+      <p class="crumbs mono"><a href="/">← The workshop</a></p>
       <p class="mono">{no(d.no)} · {d.kind} · Started <time datetime={iso(d.started)}>{monthYear(d.started)}</time></p>
       <h1>{d.title}</h1>
       <p class="lede">{d.summary}</p>
@@ -72,7 +72,7 @@ const jsonld = {
     <section class="wrap section" aria-labelledby="more-title">
       <div class="section-head">
         <h2 id="more-title">More projects</h2>
-        <a class="more" href="/projects/">All projects →</a>
+        <a class="more" href={ARCHIVE}>The full archive →</a>
       </div>
       <ProjectGrid projects={more} />
     </section>

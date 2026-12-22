@@ -1,4 +1,5 @@
 ---
+import { ARCHIVE } from "../lib/site";
 const year = new Date().getUTCFullYear();
 ---
 <footer class="site-footer">
@@ -6,7 +7,7 @@ const year = new Date().getUTCFullYear();
     <p class="mono">Abby + David · St. Louis, Missouri</p>
     <ul class="links mono">
       <li><a href="https://abbydavid.com/">abbydavid.com</a></li>
-      <li><a href="/projects/">All projects</a></li>
+      <li><a href={ARCHIVE}>All projects</a></li>
       <li><a href="/rss.xml">RSS</a></li>
     </ul>
     <p class="mono">© {year}</p>

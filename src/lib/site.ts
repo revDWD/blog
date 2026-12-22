@@ -1,3 +1,6 @@
+/** The one full project list, on the main site. This site holds the write-ups. */
+export const ARCHIVE = "https://abbydavid.com/projects/";
+
 /** Site-wide vocabulary. Add a category here before using it in a project's frontmatter. */
 
 export const CATEGORIES = [

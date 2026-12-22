@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
 import Status from "../components/Status.astro";
 import { getProjects, no } from "../lib/content";
-import { ACTIVE } from "../lib/site";
+import { ACTIVE, ARCHIVE } from "../lib/site";
 
 const projects = await getProjects();
 const bench = projects.filter((p) => ACTIVE.has(p.data.status));
@@ -35,7 +35,7 @@ const shown = (featured.length >= 2 ? featured : projects).slice(0, 4);
     <section class="section" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">{featured.length >= 2 ? "Selected projects" : "Projects"}</h2>
-        <a class="more" href="/projects/">All {projects.length} projects →</a>
+        <a class="more" href={ARCHIVE}>The full archive →</a>
       </div>
       <ProjectGrid projects={shown} />
     </section>

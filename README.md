@@ -13,7 +13,7 @@ npm run build    # static site → dist/
 
 ## Adding a project
 
-Copy `src/content/projects/_template.mdx` to `src/content/projects/<slug>.mdx`. It appears at `/projects/<slug>/`.
+Copy `src/content/projects/_template.mdx` to `src/content/projects/<slug>.mdx`. It appears at `/projects/<slug>/`. Then add the project to the full list on abbydavid.com (`projects/index.html` in that repo) with a "Read about it" link to the write-up.
 
 ```yaml
 no: 5                       # catalogue number, same as on abbydavid.com
@@ -48,7 +48,8 @@ Projects with status *In progress* or *Concept* appear under **On the bench** on
 src/content/projects/   one file per project
 src/lib/site.ts         categories, kinds, statuses
 src/lib/content.ts      loading and formatting
-src/pages/              /, /projects/, /projects/<slug>/, /rss.xml, 404
+src/pages/              /, /projects/<slug>/, /rss.xml, 404
+public/_redirects       sends /projects/ to the full list on abbydavid.com
 src/components/         Header, Footer, ProjectCard, ProjectGrid, Status, mdx/*
 src/styles/global.css   tokens shared with abbydavid.com
 ```

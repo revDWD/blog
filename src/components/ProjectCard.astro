@@ -8,7 +8,7 @@ const { project, level = 3, eager = false } = Astro.props;
 const d = project.data;
 const H = `h${level}`;
 ---
-<article class="card" data-categories={d.categories.join(" ")}>
+<article class="card">
   {d.image ? (
     <div class:list={["plate", { pixel: d.image.pixel }]}>
       <img src={d.image.src} alt="" width={d.image.width} height={d.image.height} loading={eager ? "eager" : "lazy"} decoding="async" />

@@ -24,9 +24,9 @@ The last version of the star site is commit **`cc13dcb`** on `main`. To look at 
 ## What the site is now
 
 - **Workshop** (`/`): a one-line introduction, **On the bench** (projects with status *In progress* or *Concept*), and **Selected projects** (those marked `featured`).
-- **Projects** (`/projects/`): every project as a card, newest first, with category filters. Without JavaScript, the page simply shows everything.
+- **Projects** (`/projects/`): redirects to the one full list, https://abbydavid.com/projects/. (Until Dec 2026 this was a second list with category filters.)
 - **Project pages** (`/projects/<slug>/`): what it is, status, categories, what it's built with, links, picture, then the write-up. Two related projects follow.
-- **Header:** the Abby + David wordmark (to abbydavid.com), *Workshop*, *Projects*, and the shared dark-mode switch.
+- **Header:** the Abby + David wordmark (to abbydavid.com), *Projects* and *Pets* (both on abbydavid.com), *Workshop*, and the shared dark-mode switch.
 
 Every project page answers: **what is it, what's its status, what's it built with, where can I see it**. It also answers **why we built it** and **what came of it** once those are written. Those two sections are left out until there's real text for them. Each project file has a `{/* To add: … */}` comment saying what's missing.
 
@@ -54,6 +54,6 @@ Likely next steps, in order:
 3. **Add Notes when the first note is written.** Use a `notes` collection with `title`, `date` and optional `project` (slug), plus `/notes/` and `/notes/<slug>/`. Notes about a project can be listed at the bottom of that project's page. Add "Notes" to the nav in `Header.astro` at the same time.
 4. **Add an About or Contact section only with your own words.** Use a single Markdown page rendered through `Base.astro`.
 5. **Demos or videos:** add them inside a project's write-up with the existing `<Figure>`, `<Gallery>` and `<Video>` components. Don't make a new section unless several projects need the same thing.
-6. **More than about 12 projects:** the filters already scale. Add a status filter next to the category filter, using the same pattern.
+6. **More than about 12 projects:** add category or status filters to the list on abbydavid.com. The earlier filter is in this repo's history (`src/pages/projects/index.astro`, commit `de5d0cf`).
 
 What not to bring back: custom navigation metaphors, generated decoration, sample content, or a second way to browse the same list.
