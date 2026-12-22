@@ -1,0 +1,3 @@
+# Projects live on abbydavid.com. This site had project write-ups until Dec 2026, so old links go to the list there.
+/projects https://abbydavid.com/projects/ 301
+/projects/* https://abbydavid.com/projects/ 301

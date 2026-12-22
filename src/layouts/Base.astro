@@ -11,11 +11,11 @@ interface Props {
   type?: "website" | "article";
   jsonld?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
-  current?: "home" | "projects";
+  current?: "home";
   published?: Date;
   modified?: Date;
 }
-const { title, description, image = "https://abbydavid.com/assets/og-image.png", imageAlt = "Abby + David", type = "website", jsonld, noindex = false, current, published, modified } = Astro.props;
+const { title, description, image = "https://abbydavid.com/assets/og-image.png", imageAlt = "Abby + David: Things we're making, doing, and figuring out.", type = "website", jsonld, noindex = false, current, published, modified } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const fullTitle = title === "Workshop" ? "Workshop · Abby + David" : `${title} · Abby + David Workshop`;

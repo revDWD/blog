@@ -1,54 +1,46 @@
 ---
 import Base from "../layouts/Base.astro";
-import ProjectGrid from "../components/ProjectGrid.astro";
-import Status from "../components/Status.astro";
-import { getProjects, no } from "../lib/content";
-import { ACTIVE } from "../lib/site";
+import { getPosts, fullDate, iso } from "../lib/content";
 
-const projects = await getProjects();
-const bench = projects.filter((p) => ACTIVE.has(p.data.status));
-const featured = projects.filter((p) => p.data.featured);
-const shown = (featured.length >= 2 ? featured : projects).slice(0, 4);
+const posts = await getPosts();
 ---
-<Base title="Workshop" description="The Abby + David workshop: write-ups of the things we make, what each one is, and where it stands." current="home">
+<Base title="Workshop" description="The Workshop: David's blog." current="home">
   <div class="wrap">
     <header class="page-head">
       <h1>The workshop</h1>
-      <p class="lede">Write-ups of the things we make: what each one is, how it works, and where it stands.</p>
+      <p class="lede">David's blog.</p>
     </header>
 
-    {bench.length > 0 && (
-      <section class="section" aria-labelledby="bench-title">
-        <div class="section-head"><h2 id="bench-title">On the bench</h2></div>
-        <ul class="bench">
-          {bench.map((p) => (
+    <section class="posts-section" aria-labelledby="posts-title">
+      <div class="section-head"><h2 id="posts-title">Posts</h2></div>
+      {posts.length === 0 ? (
+        <p class="empty">No posts yet.</p>
+      ) : (
+        <ol class="posts">
+          {posts.map((p) => (
             <li>
-              <p class="mono">{no(p.data.no)} · <Status status={p.data.status} /></p>
-              <p class="b-title"><a href={`/projects/${p.id}/`}>{p.data.title}</a></p>
-              <p class="b-sum">{p.data.summary}</p>
+              <p class="mono"><time datetime={iso(p.data.date)}>{fullDate(p.data.date)}</time></p>
+              <div>
+                <h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3>
+                {p.data.summary && <p class="sum">{p.data.summary}</p>}
+              </div>
             </li>
           ))}
-        </ul>
-      </section>
-    )}
-
-    <section class="section" aria-labelledby="projects-title">
-      <div class="section-head">
-        <h2 id="projects-title">{featured.length >= 2 ? "Selected projects" : "Projects"}</h2>
-        <a class="more" href="/projects/">All {projects.length} projects →</a>
-      </div>
-      <ProjectGrid projects={shown} />
+        </ol>
+      )}
     </section>
-
   </div>
 </Base>
 
 <style>
-  .section-head { margin-bottom: 1.5rem; }
-  .bench { list-style: none; margin: 0; padding: 0; }
-  .bench li { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
-  .bench li:first-child { padding-top: 0.25rem; }
-  .bench p { margin: 0; }
-  .b-title { font-family: var(--serif); font-size: 1.45rem; line-height: 1.2; margin: 0.2rem 0 0.25rem !important; }
-  .b-sum { color: var(--muted); max-width: 40rem; }
+  .posts { list-style: none; margin: 0; padding: 0; }
+  .posts li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+  .posts li:last-child { border-bottom: 0; }
+  .posts p { margin: 0; }
+  .posts h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+  .posts .sum { margin-top: 0.4rem; color: var(--muted); max-width: var(--measure); text-wrap: pretty; }
+  .empty { color: var(--muted); margin: 1.25rem 0 0; }
+  @media (max-width: 40rem) {
+    .posts li { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

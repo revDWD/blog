@@ -1,7 +1,7 @@
 # Abby + David Workshop · blog.abbydavid.com
 
-Write-ups of the things we make: what each one is, how it works, and where it stands.
-A small static site in the same design system as [abbydavid.com](https://abbydavid.com).
+David's blog. A small static site in the same design system as [abbydavid.com](https://abbydavid.com).
+Projects are not listed here; they live at [abbydavid.com/projects](https://abbydavid.com/projects/).
 
 ```
 npm install
@@ -11,46 +11,48 @@ npm run build    # static site → dist/
 
 **Deploy:** Cloudflare builds and publishes every push to `main`. The build command is `npm run build`, and `wrangler.jsonc` points Cloudflare at `dist/`. Astro needs **Node 22.23.4 or newer**, pinned in `.node-version`.
 
-## Adding a project
+## Writing a post
 
-Copy `src/content/projects/_template.mdx` to `src/content/projects/<slug>.mdx`. It appears at `/projects/<slug>/`.
+Add a file to `src/content/posts/`. The file name becomes the address: `my-first-post.md` appears at `/posts/my-first-post/`. Copy `_template.md` to start, or begin with this:
 
-```yaml
-no: 5                       # catalogue number, same as on abbydavid.com
-title: Project name
-summary: What it is, in one sentence.
-kind: Project               # Project | Experiment | Tool | Build | Guide | Trip
-status: in-progress         # live | in-progress | concept | paused | archived
-categories: [software]      # ids from src/lib/site.ts
-started: 2026-12-01
-updated: 2026-12-04         # optional
-stack: [Astro, TypeScript]  # optional: technologies involved
-links: [{ label: Open it, href: https://… }]
-image: { src, alt, width, height, pixel }   # optional
-featured: true              # optional: show on the home page
+```markdown
+---
+title: Post title
+date: 2026-12-22
+summary: One optional sentence, shown under the title in the list.
+---
+
+Write the post here, in Markdown.
 ```
 
-The write-up uses four headings: **What it is**, **Why we built it**, **How it works**, **Outcomes**. Leave out any you can't fill in yet; the page still works. These components are available without imports:
+- **On an iPad:** in the repo on github.com, open `src/content/posts/`, choose *Add file → Create new file*, and commit. The post goes live when Cloudflare finishes building.
+- **Not ready yet?** Add `draft: true` under the date. Drafts show with `npm run dev` and are never published on the site, but the file is still public in this repo.
+- **Changed later?** Add `updated: 2027-01-05` to show an updated date.
+- **Pictures:** put the file in `public/images/`, then write `![Describe the picture](/images/file.jpg)`.
+
+For numbered captions, galleries or video, name the file `.mdx` instead of `.md`. These work without imports:
 
 ```mdx
 <Figure src="/images/x.webp" alt="…" width={1600} height={900} caption="…" />
-<Gallery columns={2}> <Figure …/> <Figure …/> </Gallery>
-<Video youtube="VIDEO_ID" title="…" />
-<Note kind="lesson">…</Note>   <Note kind="failure">…</Note>   <Note kind="next">…</Note>
-```
 
-To add a category, add it to `CATEGORIES` in `src/lib/site.ts`.
-Projects with status *In progress* or *Concept* appear under **On the bench** on the home page.
+<Gallery columns={2}>
+  <Figure … />
+  <Figure … />
+</Gallery>
+
+<Video youtube="VIDEO_ID" title="…" />
+```
 
 ## Structure
 
 ```
-src/content/projects/   one file per project
-src/lib/site.ts         categories, kinds, statuses
-src/lib/content.ts      loading and formatting
-src/pages/              /, /projects/, /projects/<slug>/, /rss.xml, 404
-src/components/         Header, Footer, ProjectCard, ProjectGrid, Status, mdx/*
+src/content/posts/      one file per post
+src/content.config.ts   the fields a post can have
+src/lib/content.ts      loading and date formatting
+src/pages/              / (all posts), /posts/<slug>/, /rss.xml, 404
+src/components/         Header, Footer, mdx/*
 src/styles/global.css   tokens shared with abbydavid.com
+public/_redirects       sends old /projects/ links to abbydavid.com
 ```
 
-The history of the site, what the Nov 2026 rollback removed and why, and the plan for future sections are in [`docs/ROLLBACK.md`](./docs/ROLLBACK.md).
+Earlier versions of the site, and why they were replaced, are in [`docs/ROLLBACK.md`](./docs/ROLLBACK.md).

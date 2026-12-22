@@ -21,39 +21,8 @@ The last version of the star site is commit **`cc13dcb`** on `main`. To look at 
 
 **In numbers:** 69 pages became 7, about 3,350 lines of source became about 1,030, and 10 dependencies became 4. The JavaScript left is the theme switch and the project filter.
 
-## What the site is now
+## Dec 2026: from project write-ups to a blog
 
-- **Workshop** (`/`): a one-line introduction, **On the bench** (projects with status *In progress* or *Concept*), and **Selected projects** (those marked `featured`).
-- **Projects** (`/projects/`): every project as a card, newest first, with category filters. Without JavaScript, the page simply shows everything.
-- **Project pages** (`/projects/<slug>/`): what it is, status, categories, what it's built with, links, picture, then the write-up. Two related projects follow.
-- **Header:** the Abby + David wordmark (to abbydavid.com), *Workshop*, *Projects*, and the shared dark-mode switch.
+After the rollback this site held a write-up for each project. David's call on Dec 22, 2026: the Workshop is where he blogs, not another place to talk about the same projects. The write-ups, project cards, categories and statuses were removed. Projects live only at https://abbydavid.com/projects/, and old `/projects/...` links redirect there. The last version with write-ups is commit `de5d0cf`.
 
-Every project page answers: **what is it, what's its status, what's it built with, where can I see it**. It also answers **why we built it** and **what came of it** once those are written. Those two sections are left out until there's real text for them. Each project file has a `{/* To add: … */}` comment saying what's missing.
-
-## Remaining complexity (worth knowing about)
-
-1. **Images are hosted on abbydavid.com.** Ecotox ID and AT Fitness Tracker use `https://abbydavid.com/assets/*.webp`. If those files move, the pictures break. Recommendation: copy them into `public/images/` here.
-2. **Catalogue numbers are kept in two places.** "No. 04" appears on abbydavid.com and in each project's `no:` field. They have to be kept in step by hand.
-3. **The theme switch is duplicated** across both sites (inline head script, `theme.js` there, `site.ts` here). It's small and works, but it's two copies.
-4. **`wrangler.jsonc`** is only there so Cloudflare deploys the site as plain static files and doesn't add its own Astro adapter. Keep it.
-5. **Some styles are written for one page only**, such as the project write-up styles in `projects/[slug].astro`. That's fine at this size; move them to `global.css` if a second template needs them.
-6. **No About or Contact page.** That's deliberate: abbydavid.com removed its About section, and neither page should exist without text Abby and David write themselves.
-
-## Recommended architecture for what comes next
-
-Rules for growth:
-
-- **Every addition must help someone understand a project.** If it doesn't, it doesn't ship.
-- **One content type per section.** Use a content collection, a schema in `src/content.config.ts`, one list page and one detail page. Don't build a new browsing interface for a new section.
-- **Real content first.** Add a section (and its nav item) only after its first real entry exists.
-
-Likely next steps, in order:
-
-1. **Fill in the four write-ups:** why each was built, what it's built with (`stack:`), and what came of it.
-2. **Move the two images into this repo** (see Remaining complexity, item 1).
-3. **Add Notes when the first note is written.** Use a `notes` collection with `title`, `date` and optional `project` (slug), plus `/notes/` and `/notes/<slug>/`. Notes about a project can be listed at the bottom of that project's page. Add "Notes" to the nav in `Header.astro` at the same time.
-4. **Add an About or Contact section only with your own words.** Use a single Markdown page rendered through `Base.astro`.
-5. **Demos or videos:** add them inside a project's write-up with the existing `<Figure>`, `<Gallery>` and `<Video>` components. Don't make a new section unless several projects need the same thing.
-6. **More than about 12 projects:** the filters already scale. Add a status filter next to the category filter, using the same pattern.
-
-What not to bring back: custom navigation metaphors, generated decoration, sample content, or a second way to browse the same list.
+How the site works now is in the [README](../README.md).

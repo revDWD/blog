@@ -2,8 +2,10 @@
 interface Props { current?: string }
 const { current } = Astro.props;
 const nav = [
+  // Same items and order as abbydavid.com
+  { id: "projects", label: "Projects", href: "https://abbydavid.com/projects/" },
   { id: "home", label: "Workshop", href: "/" },
-  { id: "projects", label: "Projects", href: "/projects/" },
+  { id: "pets", label: "Pets", href: "https://abbydavid.com/pets/" },
 ];
 ---
 <header class="site-header">
@@ -46,8 +48,8 @@ const nav = [
   }
   .site-nav li > a:hover, .site-nav li > a:focus-visible { color: var(--ink); }
   .site-nav li > a:hover::after, .site-nav li > a:focus-visible::after { transform: scaleX(1); }
-  .site-nav a[aria-current="page"] { color: var(--ink); }
-  .site-nav a[aria-current="page"]::after { transform: scaleX(1); background: var(--coral); height: 2px; }
+  .site-nav li > a[aria-current="page"] { color: var(--ink); }
+  .site-nav li > a[aria-current="page"]::after { transform: scaleX(1); background: var(--coral); height: 2px; }
 
   .theme-toggle {
     display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; min-width: 2.75rem;
